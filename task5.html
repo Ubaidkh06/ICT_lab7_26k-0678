@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+        
+        var cart = ["vegetable", "fruit", "toy"];
+        let backup = cart;
+
+        backup.push("mobile");
+
+        console.log(backup);
+        console.log(cart);
+
+        // why changing backup also changed cart: array is a reference type, so it points to the data of the array rather.
+        // now when we do backup = cart, we are assigning the address where cart points to backup so both point at the same data
+        // hence when backup changes the data, the  data cart is pointing to is the same hence seen as modified.
+
+
+
+
+        let a = 10;
+        let b = a;
+
+        b = 50;
+
+        console.log(a);
+        console.log(b);
+
+        // changing b did not change a: they do not refer to same data unlike arrays
+        // rather when we do b = a, the actual data of a is take n and put in b. the actual data gets copied, not its memory location
+        var cart2 = ["vegetable", "fruit", "toy"];
+        let backup2 = [...cart2];
+
+        backup2.push('mobile');
+
+        
+        console.log(backup2);
+        console.log(cart2);
+
+    </script>
+</body>
+</html>

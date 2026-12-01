@@ -16,13 +16,34 @@
         {
             if(true)
             {
-                var x =
-                let y = 
+                var x = 1
+                let y = 2
             }
 
+            // part one: 
+            // prediction: x = 1, error on y. This is because the scope of var is for the whole function (function scope) while the scope of let is for the {} (block scope) in which it exists
+            // actual: x = 1, Uncaught ReferenceError: y is not defined 
+
             console.log("x = " + x);
-            console.log("y = " + y);
+            //console.log("y = " + y);
+
+            // part 2: 
+            // prediction: error on printing z because the the program executes line by line and at the time of printing it is not declared yet. the same thing happens wether we use let or var
+             console.log("z = " + z);
+
+             var z = 3;
+
+             // actual: x = 1, if we comment the printing y line, then:
+             // var: z = undefined
+             // let: Uncaught ReferenceError: Cannot access 'z' before initialization
+             // difference between var and let is that var initializes the variable to undefined while in let, the variable is left uninitialised.
+             // in other words: var: Declarations are hoisted and initialized to undefined.
+             // let: variable are hoisted but not initialized
+            
         }
     </script>
 </body>
 </html>
+
+
+
